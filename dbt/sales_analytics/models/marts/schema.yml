@@ -1,0 +1,171 @@
+# Schema definitions for mart models
+# Final dimensional and fact tables
+
+version: 2
+
+models:
+  - name: fct_sales
+    description: Core fact table for sales transactions with revenue and profit metrics
+    columns:
+      - name: sale_id
+        description: Unique sale transaction identifier
+        tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Reference to source order
+        tests:
+          - not_null
+
+      - name: customer_id
+        description: Reference to customer
+        tests:
+          - not_null
+
+      - name: product_id
+        description: Reference to product
+        tests:
+          - not_null
+
+      - name: order_date
+        description: Date transaction occurred
+        tests:
+          - not_null
+
+      - name: total_revenue
+        description: Revenue from sale in USD
+        tests:
+          - not_null
+          - positive_values
+
+      - name: total_cost
+        description: Product cost for sale in USD
+        tests:
+          - not_null
+
+      - name: profit
+        description: Profit from sale in USD
+        tests:
+          - not_null
+
+      - name: quantity
+        description: Quantity sold
+        tests:
+          - not_null
+          - positive_values
+
+      - name: order_status
+        description: Order status at time of sale
+
+  - name: dim_customers
+    description: Customer dimension table with aggregated metrics
+    columns:
+      - name: customer_id
+        description: Unique customer identifier
+        tests:
+          - unique
+          - not_null
+
+      - name: full_name
+        description: Customer full name
+        tests:
+          - not_null
+
+      - name: email
+        description: Customer email address
+        tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: Customer country
+        tests:
+          - not_null
+
+      - name: lifetime_value
+        description: Total revenue from customer across all orders
+        tests:
+          - not_null
+
+      - name: total_orders
+        description: Total number of orders
+        tests:
+          - not_null
+
+      - name: avg_order_value
+        description: Average order value in USD
+        tests:
+          - positive_values
+
+      - name: last_order_date
+        description: Date of most recent order
+
+      - name: signup_date
+        description: Date customer signed up
+        tests:
+          - not_null
+
+  - name: dim_products
+    description: Product dimension table with sales and profitability metrics
+    columns:
+      - name: product_id
+        description: Unique product identifier
+        tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        description: Product name
+        tests:
+          - not_null
+
+      - name: category
+        description: Product category
+        tests:
+          - not_null
+
+      - name: subcategory
+        description: Product subcategory
+        tests:
+          - not_null
+
+      - name: sku
+        description: Stock keeping unit
+        tests:
+          - unique
+          - not_null
+
+      - name: unit_price
+        description: Unit price in USD
+        tests:
+          - not_null
+          - positive_values
+
+      - name: cost
+        description: Product cost in USD
+        tests:
+          - not_null
+
+      - name: total_revenue
+        description: Total revenue from product sales
+        tests:
+          - not_null
+
+      - name: units_sold
+        description: Total units sold
+        tests:
+          - not_null
+
+      - name: unique_customers
+        description: Number of unique customers who purchased
+        tests:
+          - not_null
+
+      - name: total_profit
+        description: Total profit from product sales
+        tests:
+          - not_null
+
+      - name: profit_margin_percent
+        description: Profit margin percentage

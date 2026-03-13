@@ -1,0 +1,169 @@
+# Schema definitions for staging models
+# Includes source definitions, columns, and tests
+
+version: 2
+
+sources:
+  - name: raw
+    description: Raw data layer from source systems
+    schema: sales_analytics
+    tables:
+      - name: raw_orders
+        description: Raw orders from transactional system
+        columns:
+          - name: order_id
+            description: Unique order identifier
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            description: Reference to customer
+            tests:
+              - not_null
+          - name: product_id
+            description: Reference to product
+            tests:
+              - not_null
+          - name: order_date
+            description: Date order was placed
+            tests:
+              - not_null
+          - name: order_amount
+            description: Total order amount in USD
+            tests:
+              - not_null
+              - positive_values
+          - name: quantity
+            description: Quantity of items ordered
+            tests:
+              - not_null
+              - positive_values
+          - name: status
+            description: Order status (completed, pending, cancelled)
+            tests:
+              - accepted_values:
+                  values: ['completed', 'pending', 'cancelled']
+
+      - name: raw_customers
+        description: Raw customer master data
+        columns:
+          - name: customer_id
+            description: Unique customer identifier
+            tests:
+              - unique
+              - not_null
+          - name: first_name
+            description: Customer first name
+            tests:
+              - not_null
+          - name: last_name
+            description: Customer last name
+            tests:
+              - not_null
+          - name: email
+            description: Customer email address
+            tests:
+              - unique
+              - not_null
+          - name: phone
+            description: Customer phone number
+          - name: country
+            description: Customer country
+            tests:
+              - not_null
+          - name: state
+            description: Customer state/province
+          - name: city
+            description: Customer city
+          - name: signup_date
+            description: Date customer signed up
+            tests:
+              - not_null
+
+      - name: raw_products
+        description: Raw product catalog
+        columns:
+          - name: product_id
+            description: Unique product identifier
+            tests:
+              - unique
+              - not_null
+          - name: product_name
+            description: Product name
+            tests:
+              - not_null
+          - name: category
+            description: Product category
+            tests:
+              - not_null
+          - name: subcategory
+            description: Product subcategory
+            tests:
+              - not_null
+          - name: unit_price
+            description: Unit price in USD
+            tests:
+              - not_null
+              - positive_values
+          - name: cost
+            description: Product cost in USD
+            tests:
+              - not_null
+          - name: sku
+            description: Stock keeping unit
+            tests:
+              - unique
+              - not_null
+
+      - name: raw_payments
+        description: Raw payment transactions
+        columns:
+          - name: payment_id
+            description: Unique payment identifier
+            tests:
+              - unique
+              - not_null
+          - name: order_id
+            description: Reference to order
+            tests:
+              - not_null
+          - name: customer_id
+            description: Reference to customer
+            tests:
+              - not_null
+          - name: payment_method
+            description: Payment method used
+          - name: payment_amount
+            description: Amount paid in USD
+            tests:
+              - positive_values
+          - name: status
+            description: Payment status
+
+models:
+  - name: stg_orders
+    description: Cleaned and standardized order data
+    columns:
+      - name: order_id
+        description: Unique order identifier
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_customers
+    description: Standardized customer data
+    columns:
+      - name: customer_id
+        description: Unique customer identifier
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_products
+    description: Cleaned product data with profit margins
+    columns:
+      - name: product_id
+        description: Unique product identifier
+        tests:
+          - unique
+          - not_null

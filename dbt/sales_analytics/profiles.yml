@@ -1,0 +1,27 @@
+sales_analytics:
+  outputs:
+    dev:
+      type: clickhouse
+      host: clickhouse
+      port: 9000
+      user: clickhouse
+      password: "{{ env_var('CLICKHOUSE_PASSWORD', 'CHANGE_ME') }}"
+      schema: sales_analytics
+      threads: 4
+      secure: false
+      verify: false
+      connect_timeout: 30
+
+    prod:
+      type: clickhouse
+      host: clickhouse
+      port: 9000
+      user: clickhouse
+      password: "{{ env_var('CLICKHOUSE_PASSWORD', 'CHANGE_ME') }}"
+      schema: sales_analytics
+      threads: 4
+      secure: false
+      verify: false
+      connect_timeout: 30
+
+  target: dev

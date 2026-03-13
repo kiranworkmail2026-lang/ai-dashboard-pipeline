@@ -1,0 +1,179 @@
+# ===========================================
+# Python
+# ===========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ===========================================
+# Environment Files
+# ===========================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ===========================================
+# dbt
+# ===========================================
+dbt/sales_analytics/target/
+dbt/sales_analytics/dbt_packages/
+dbt/sales_analytics/logs/
+*.log
+dbt-manifest.json
+
+# ===========================================
+# Airflow
+# ===========================================
+airflow/logs/
+airflow/plugins/
+airflow/dags/__pycache__/
+airflow/config/
+airflow.db
+airflow_home/
+
+# ===========================================
+# Docker & Containers
+# ===========================================
+.docker/
+docker-compose.override.yml
+
+# ===========================================
+# Data Directories
+# ===========================================
+data/
+clickhouse_data/
+postgres_data/
+redis_data/
+superset_data/
+
+# ===========================================
+# IDE & Editor Files
+# ===========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ===========================================
+# Test Coverage
+# ===========================================
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+
+# ===========================================
+# Temporary Files
+# ===========================================
+*.tmp
+*.bak
+*.backup
+*.temp
+.~*
+thumbs.db
+
+# ===========================================
+# Documentation
+# ===========================================
+dbt/sales_analytics/docs/
+site/
+
+# ===========================================
+# Lock Files (optional - commit these if coordinating with team)
+# ===========================================
+# poetry.lock
+# Pipfile.lock
+
+# ===========================================
+# MacOS specific
+# ===========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# ===========================================
+# Windows specific
+# ===========================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ===========================================
+# Secrets and Credentials (IMPORTANT!)
+# ===========================================
+secrets/
+credentials/
+*.crt
+*.pem
+*.key
+authorized_keys
+kubeconfig
+.aws/
+.kube/
+
+# ===========================================
+# Build and Distribution
+# ===========================================
+build/
+dist/
+*.egg-info/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+
+# ===========================================
+# Database
+# ===========================================
+*.db
+*.sqlite
+*.sqlite3
+pgdata/
+
+# ===========================================
+# OS Files
+# ===========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

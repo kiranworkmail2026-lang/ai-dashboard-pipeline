@@ -1,0 +1,22 @@
+# dbt and ClickHouse dependencies for the sales_analytics project
+# Install with: pip install -r requirements.txt
+
+# dbt Core
+dbt-core==1.7.0
+
+# ClickHouse adapter for dbt
+dbt-clickhouse==1.7.0
+
+# Data validation and testing
+dbt-utils==1.1.1
+
+# Python dependencies for ClickHouse client
+clickhouse-driver==0.4.0
+cryptography>=41.0.0
+
+# Optional: For generating documentation
+dbt-docs>=1.7.0
+
+# Development dependencies
+pytest>=7.0.0
+pytest-mock>=3.0.0
