@@ -1,4 +1,4 @@
-# AI Dashboard Pipeline
+# AI Dashboard Pipeline ---
 
 A comprehensive data analytics pipeline for business/sales domain combining modern data stack tools.
 
