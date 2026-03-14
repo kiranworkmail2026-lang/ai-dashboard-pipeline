@@ -12,7 +12,7 @@ SECRET_KEY = os.getenv('SUPERSET_SECRET_KEY', 'CHANGE_ME_SECRET_KEY')
 # Superset uses SQLAlchemy for metadata storage
 SQLALCHEMY_DATABASE_URI = os.getenv(
     'SQLALCHEMY_DATABASE_URI',
-    'postgresql://postgres:CHANGE_ME@postgres:5432/airflow_superset'
+    'postgresql://postgres:CHANGE_ME@postgres:5432/superset'
 )
 SQLALCHEMY_TRACK_MODIFICATIONS = False
 

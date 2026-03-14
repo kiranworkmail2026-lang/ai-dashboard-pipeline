@@ -17,7 +17,6 @@ macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
 target-path: "target"  # directory which will store compiled SQL files
-clean-paths: ["target", "dbt_packages"]
 
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models

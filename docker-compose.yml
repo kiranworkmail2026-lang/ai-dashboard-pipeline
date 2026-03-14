@@ -37,9 +37,10 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME}
-      POSTGRES_DB: airflow_superset
+      POSTGRES_DB: postgres
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
     networks:
       - pipeline-network
     healthcheck:
@@ -84,8 +85,8 @@ services:
       AIRFLOW_HOME: /opt/airflow
       AIRFLOW__CORE__EXECUTOR: CeleryExecutor
       AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
-      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow_superset
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow_superset
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY}
       AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
       _AIRFLOW_DB_MIGRATE: 'true'
@@ -131,8 +132,8 @@ services:
       AIRFLOW__CORE__UNIT_TEST_MODE: 'False'
       AIRFLOW__CORE__EXECUTOR: CeleryExecutor
       AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
-      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow_superset
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow_superset
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:-CHANGE_ME_FERNET_KEY_MINIMUM_32_CHARS}
       AIRFLOW__CORE__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-CHANGE_ME_SECRET_KEY_MINIMUM_16_CHARS}
       AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY:-CHANGE_ME}
@@ -181,8 +182,8 @@ services:
       AIRFLOW__CORE__UNIT_TEST_MODE: 'False'
       AIRFLOW__CORE__EXECUTOR: CeleryExecutor
       AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
-      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow_superset
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow_superset
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:-CHANGE_ME_FERNET_KEY_MINIMUM_32_CHARS}
       AIRFLOW__CORE__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-CHANGE_ME_SECRET_KEY_MINIMUM_16_CHARS}
       AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY:-CHANGE_ME}
@@ -224,8 +225,8 @@ services:
       AIRFLOW__CORE__UNIT_TEST_MODE: 'False'
       AIRFLOW__CORE__EXECUTOR: CeleryExecutor
       AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
-      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow_superset
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow_superset
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:-CHANGE_ME_FERNET_KEY_MINIMUM_32_CHARS}
       AIRFLOW__CORE__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-CHANGE_ME_SECRET_KEY_MINIMUM_16_CHARS}
       AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY:-CHANGE_ME}
@@ -259,7 +260,7 @@ services:
     environment:
       SUPERSET_LOAD_EXAMPLES: 'no'
       SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-CHANGE_ME_SECRET_KEY_MINIMUM_32_CHARS}
-      SQLALCHEMY_DATABASE_URI: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow_superset
+      SQLALCHEMY_DATABASE_URI: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/superset
       REDIS_HOST: redis
       REDIS_PORT: 6379
       PYTHONUNBUFFERED: 1
@@ -275,11 +276,11 @@ services:
     networks:
       - pipeline-network
     command: >
-      sh -c "pip install clickhouse-connect &&
+      sh -c "pip install clickhouse-connect psycopg2-binary &&
              superset db upgrade &&
              superset fab create-admin --username admin --firstname Admin --lastname User --email admin@superset.local --password ${SUPERSET_PASSWORD:-admin123} || true &&
              superset init &&
-             gunicorn -w 2 -k gevent --timeout 120 -b 0.0.0.0:8088 'superset.app:create_app()'"
+             gunicorn -w 2 -k gthread --threads 4 --timeout 120 -b 0.0.0.0:8088 'superset.app:create_app()'"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8088/health"]
       interval: 15s
@@ -300,7 +301,7 @@ services:
     environment:
       SUPERSET_LOAD_EXAMPLES: 'no'
       SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-CHANGE_ME_SECRET_KEY_MINIMUM_32_CHARS}
-      SQLALCHEMY_DATABASE_URI: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/airflow_superset
+      SQLALCHEMY_DATABASE_URI: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/superset
       REDIS_HOST: redis
       REDIS_PORT: 6379
       PYTHONUNBUFFERED: 1
@@ -314,7 +315,7 @@ services:
     networks:
       - pipeline-network
     command: >
-      sh -c "pip install clickhouse-connect &&
+      sh -c "pip install clickhouse-connect psycopg2-binary &&
              celery --app=superset.tasks.celery_app:app worker --loglevel=info"
     restart: unless-stopped
 
