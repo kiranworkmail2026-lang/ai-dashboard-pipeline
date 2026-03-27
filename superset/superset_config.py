@@ -12,7 +12,7 @@ SECRET_KEY = os.getenv('SUPERSET_SECRET_KEY', 'CHANGE_ME_SECRET_KEY')
 # Superset uses SQLAlchemy for metadata storage
 SQLALCHEMY_DATABASE_URI = os.getenv(
     'SQLALCHEMY_DATABASE_URI',
-    'postgresql://postgres:CHANGE_ME@postgres:5432/superset'
+    'postgresql://postgres:CHANGE_ME@localhost:5432/superset'
 )
 SQLALCHEMY_TRACK_MODIFICATIONS = False
 
@@ -21,7 +21,7 @@ SQLALCHEMY_TRACK_MODIFICATIONS = False
 DATABASES = {
     'ClickHouse Sales Analytics': {
         'driver': 'ClickHouse',
-        'host': os.getenv('CLICKHOUSE_HOST', 'clickhouse'),
+        'host': os.getenv('CLICKHOUSE_HOST', 'localhost'),
         'port': int(os.getenv('CLICKHOUSE_PORT', 9000)),
         'database': os.getenv('CLICKHOUSE_DB', 'sales_analytics'),
         'username': os.getenv('CLICKHOUSE_USER', 'clickhouse'),
@@ -30,19 +30,23 @@ DATABASES = {
 }
 
 # Redis configuration for caching
-REDIS_HOST = os.getenv('REDIS_HOST', 'redis')
-REDIS_PORT = int(os.getenv('REDIS_PORT', 6379))
-REDIS_DB = 0
+# Supports REDIS_URL (Railway/cloud) or REDIS_HOST+REDIS_PORT (local docker-compose)
+REDIS_URL = os.getenv('REDIS_URL', None)
+if not REDIS_URL:
+    REDIS_HOST = os.getenv('REDIS_HOST', 'localhost')
+    REDIS_PORT = int(os.getenv('REDIS_PORT', 6379))
+    REDIS_DB = 0
+    REDIS_URL = f'redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}'
 
 # Celery configuration for async tasks
-CELERY_BROKER_URL = f'redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}'
-CELERY_RESULT_BACKEND = f'redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}'
+CELERY_BROKER_URL = REDIS_URL
+CELERY_RESULT_BACKEND = REDIS_URL
 
 # Cache configuration
 CACHE_DEFAULT_TIMEOUT = 60 * 15  # 15 minutes
 CACHE_CONFIG = {
     'CACHE_TYPE': 'redis',
-    'CACHE_REDIS_URL': f'redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}',
+    'CACHE_REDIS_URL': REDIS_URL,
 }
 
 # Security
@@ -56,7 +60,7 @@ PERMANENT_SESSION_LIFETIME = timedelta(hours=24)
 DATA_CACHE_MAX_SIZE = 1024 * 1024 * 100  # 100MB
 THUMBNAIL_CACHE_CONFIG = {
     'CACHE_TYPE': 'redis',
-    'CACHE_REDIS_URL': f'redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}',
+    'CACHE_REDIS_URL': REDIS_URL,
 }
 
 # Logging configuration
@@ -64,7 +68,7 @@ LOG_LEVEL = 'INFO'
 
 # Features
 ENABLE_PROXY_FIX = True
-RESULTS_BACKEND = f'redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}'
+RESULTS_BACKEND = REDIS_URL
 RESULTS_BACKEND_USE_MSGPACK = True
 
 # Default settings

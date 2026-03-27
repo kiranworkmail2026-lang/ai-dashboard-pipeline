@@ -168,6 +168,13 @@ coverage.xml
 pgdata/
 
 # ===========================================
+# Service-specific data & cache
+# ===========================================
+superset/__pycache__/
+clickhouse/data/
+clickhouse/logs/
+
+# ===========================================
 # OS Files
 # ===========================================
 .DS_Store

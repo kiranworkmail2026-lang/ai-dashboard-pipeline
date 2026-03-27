@@ -1,0 +1,10 @@
+FROM clickhouse/clickhouse-server:23.11-alpine
+
+# Bake init SQL into the image (no bind mounts on Railway)
+COPY config/init.sql /docker-entrypoint-initdb.d/init.sql
+
+# Environment defaults
+ENV CLICKHOUSE_DB=sales_analytics
+ENV CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+
+EXPOSE 8123 9000

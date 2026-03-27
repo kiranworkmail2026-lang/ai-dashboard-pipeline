@@ -2,7 +2,7 @@ sales_analytics:
   outputs:
     dev:
       type: clickhouse
-      host: clickhouse
+      host: localhost
       port: 9000
       user: clickhouse
       password: "{{ env_var('CLICKHOUSE_PASSWORD', 'CHANGE_ME') }}"
@@ -14,7 +14,7 @@ sales_analytics:
 
     prod:
       type: clickhouse
-      host: clickhouse
+      host: localhost
       port: 9000
       user: clickhouse
       password: "{{ env_var('CLICKHOUSE_PASSWORD', 'CHANGE_ME') }}"
