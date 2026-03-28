@@ -4,8 +4,8 @@ sales_analytics:
       type: clickhouse
       host: localhost
       port: 9000
-      user: clickhouse
-      password: "{{ env_var('CLICKHOUSE_PASSWORD', 'CHANGE_ME') }}"
+      user: default
+      password: ""
       schema: sales_analytics
       threads: 4
       secure: false
@@ -16,8 +16,8 @@ sales_analytics:
       type: clickhouse
       host: localhost
       port: 9000
-      user: clickhouse
-      password: "{{ env_var('CLICKHOUSE_PASSWORD', 'CHANGE_ME') }}"
+      user: default
+      password: ""
       schema: sales_analytics
       threads: 4
       secure: false

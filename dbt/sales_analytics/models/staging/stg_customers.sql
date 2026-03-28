@@ -36,7 +36,8 @@ cleaned_customers as (
         postal_code,
         signup_date,
         created_at,
-        updated_at,
+        updated_at, 
+        'y' as check_jh, -- Placeholder for created_at, to be populated in later transformations
         -- Create full name for convenience
         concat(trim(first_name), ' ', trim(last_name)) as full_name
     from raw_customers
